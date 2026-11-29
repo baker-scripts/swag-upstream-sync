@@ -12,9 +12,8 @@ permissions:
 
 jobs:
   pre-commit:
-    # Fork PRs never run on the self-hosted runner.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, Linux, X64, hetzner]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -32,6 +31,7 @@ jobs:
     if: github.event_name == 'push' && needs.pre-commit.result == 'success'
     permissions:
       contents: write
-    uses: bakerboy448/.github/.github/workflows/release-calver.yml@625cd5467e2b71e44d10f06697535abca356f842
+    uses: bakerboy448/.github/.github/workflows/release-calver.yml@b6391dd982a6ec64c4bb9ee9e4c1e4724e4913cd
     with:
       sha: ${{ github.sha }}
+      runner: '"ubuntu-latest"'
